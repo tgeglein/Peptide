@@ -101,6 +101,25 @@
   .nav .ic{font-size:19px;line-height:1;}
   .reset{display:block;margin:22px auto 0;padding:10px 20px;font-size:12px;
     background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);cursor:pointer;}
+  .dc{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .dc .u{font-size:24px;font-weight:700;color:var(--nad);white-space:nowrap;line-height:1.1;text-align:right;}
+  .dc .u small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;}
+  .dc-actions{margin-top:9px;}
+  .dc-btn{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;color:var(--text);
+    font-size:12px;padding:7px 12px;cursor:pointer;font-weight:600;}
+  .calc label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px;font-weight:600;}
+  .calc input,.calc select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-size:16px;padding:11px 12px;font-family:inherit;}
+  .calc .row{display:flex;gap:8px;}.calc .row>div{flex:1;min-width:0;}
+  .calc .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+  .calc .chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;color:var(--text);
+    font-size:12px;padding:7px 11px;cursor:pointer;font-weight:600;}
+  .calc .out{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 15px;}
+  .calc .big{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--nad);}
+  .calc .line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-top:1px solid var(--line);}
+  .calc .line:first-of-type{border-top:none;}
+  .calc .line span:first-child{color:var(--muted);}
+  .calc .warn{margin-top:10px;font-size:12.5px;color:var(--am);line-height:1.5;}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
@@ -130,6 +149,10 @@
 <div class="page" id="page-info">
   <header><div class="title-row"><h1>Protocol</h1><span class="date">reference</span></div></header>
   <div class="info-sec">
+    <h2>Dosage cards</h2>
+    <div id="dose-cards"></div>
+  </div>
+  <div class="info-sec">
     <h2>Active — reconstituted</h2>
     <div class="info-card hold">
       <div class="nm">MOTS-C <span class="tag" style="border:1px solid var(--am);color:var(--am)">stopped</span></div>
@@ -146,13 +169,13 @@
       <div class="recon">1mL BacWater → 10mg/mL</div>
       <div class="det">Loading (Aug 17–Sep 20): 2.5mg = 0.25mL = <b>25u</b>, Mon + Thu. Maintenance (Sep 21+): 2.5mg = <b>25u</b>, every 12 days. 10mg vial = 4 doses (~2wk loading / ~6-8wk maintenance). Fresh vials reconstituted Aug 19.</div>
     </div>
-    <div class="info-card hold">
-      <div class="nm">SS-31 (Elamipretide) <span class="tag" style="border:1px solid var(--am);color:var(--am)">on break</span></div>
-      <div class="recon">1mL BacWater → 10mg/mL</div>
-      <div class="det">Finished 10-dose vial Aug 12. Off for 2-4 wks before restarting — no continuous-dosing rationale for this one, breaks preserve the read on whether it's doing anything.</div>
+    <div class="info-card">
+      <div class="nm">SS-31 (Elamipretide) <span class="tag daily">Dec 2–29</span></div>
+      <div class="recon">Crush MTS-31 10mg (net ~10.48mg): 2mL BacWater → ~5.2mg/mL</div>
+      <div class="det"><b>4-week course, 1mg daily AM</b> = ~0.19mL = <b>20 units</b>. ~10 doses/vial, 3 vials (28 doses); mix a new vial every 10 days. COA: HPLC-RTM identity SS-31, 99.61% purity, lot CR-MTS31-10MG-2607-Black — check vial lot vs COA. Extend only if HRV/energy clearly improve; then gap 3-7 days before MOTS-C.</div>
     </div>
     <div class="info-card">
-      <div class="nm">Tesa / Ipa blend <span class="tag" style="border:1px solid var(--am);color:var(--am)">restarted Oct 22</span></div>
+      <div class="nm">Tesa / Ipa blend <span class="tag" style="border:1px solid var(--am);color:var(--am)">finished Nov 26</span></div>
       <div class="recon">Crush 16mg blend: 1mL BacWater → ~13mg/mL Tesa, 3mg/mL Ipa (confirm split on COA)</div>
       <div class="det">7.5 units = 0.075mL = ~0.975mg Tesa + 225mcg Ipa · daily AM, fasted, both in one syringe. ~13 doses/vial, 3 vials. Restarted Oct 22 after a ~3 wk break. Watch injection site on first doses (new vendor/lot).</div>
     </div>
@@ -187,19 +210,68 @@
     <div class="tip"><b>Universal recon:</b> swab stopper, inject water slowly down the glass wall, swirl gently — never shake — refrigerate once dissolved.</div>
     <div class="tip"><b>BPC/TB phased:</b> loading Aug 17–Sep 20 (BPC AM+PM daily, TB Mon+Thu), then maintenance (BPC EOD, TB every 12d). App switches automatically at the phase date.</div>
     <div class="tip"><b>Site rotation:</b> clockwise around the navel for all SubQ.</div>
-    <div class="tip"><b>Wednesday</b> heavy day: Tesa/Ipa, BPC/TB (if pin day) AM, Reta + Epithalon (if in cycle) PM. (MOTS-C, NAD+, glutathione finished; GHK-Cu/KPV nightly in PM since Oct 28.)</div>
+    <div class="tip"><b>Wednesday</b> heavy day: SS-31 (Dec 2–29), BPC/TB (if pin day) AM, Reta + Epithalon (if in cycle) PM. (MOTS-C, NAD+, glutathione finished; GHK-Cu/KPV nightly in PM since Oct 28.)</div>
+  </div>
+</div>
+
+<div class="page" id="page-calc">
+  <div class="info-sec calc">
+    <h2>Recon calculator</h2>
+    <div class="info-card">
+      <div class="nm">Presets</div>
+      <div class="chips" id="calc-chips"></div>
+      <label for="c-vial">Vial content (mg) — use COA net if known</label>
+      <input id="c-vial" type="number" inputmode="decimal" step="any" min="0">
+      <div class="row">
+        <div><label for="c-water">BacWater (mL)</label>
+          <input id="c-water" type="number" inputmode="decimal" step="any" min="0"></div>
+        <div><label for="c-dose">Dose</label>
+          <input id="c-dose" type="number" inputmode="decimal" step="any" min="0"></div>
+        <div style="flex:0 0 84px"><label for="c-unit">Unit</label>
+          <select id="c-unit"><option value="mg">mg</option><option value="mcg">mcg</option></select></div>
+      </div>
+      <label for="c-freq">Schedule</label>
+      <select id="c-freq">
+        <option value="7">Daily</option>
+        <option value="5">5 days / week</option>
+        <option value="3.5">Every other day</option>
+        <option value="3">3x / week</option>
+        <option value="2">2x / week</option>
+        <option value="1">Weekly</option>
+        <option value="0.583">Every 12 days</option>
+      </select>
+      <div class="out" id="c-out"></div>
+    </div>
+    <div class="info-card">
+      <div class="nm">Solve for water</div>
+      <div class="det">Pick the units you want per dose. It uses the vial and dose above.</div>
+      <label for="c-units">Target units per dose</label>
+      <input id="c-units" type="number" inputmode="decimal" step="any" min="0" value="20">
+      <div class="out" id="c-solve"></div>
+    </div>
+    <div class="tip"><b>Rules:</b> 100 units = 1 mL on an insulin syringe. A mixed vial lasts about 28-30 days refrigerated, so doses beyond that are waste. Under ~5 units is hard to draw accurately. Mix on the day you start, and always check the lot against the COA.</div>
   </div>
 </div>
 
 <div class="nav">
   <button id="nav-track" class="active" onclick="showPage('track')"><span class="ic">◉</span>Today</button>
   <button id="nav-info" onclick="showPage('info')"><span class="ic">≡</span>Protocol</button>
+  <button id="nav-calc" onclick="showPage('calc')"><span class="ic">⚗</span>Recon</button>
 </div>
 
 <script>
   const MOTS={key:"mots",name:"MOTS-C",accent:"am",units:"10u",meta:"0.5mg = 0.1mL · 5mg/mL · fasted"};
   const TESA ={key:"tesa", name:"Tesa / Ipa",accent:"am",units:"7.5u",meta:"~0.975mg Tesa + 225mcg Ipa = 0.075mL · fasted AM"};
-  const TESA_RESTART=new Date(2026,9,22);
+  const TESA_RESTART=new Date(2026,9,22), TESA_END=new Date(2026,10,27); // last dose Nov 26 (finished; HRV suspicion — off for now)
+  // SS-31 (Crush MTS-31, COA lot CR-MTS31-10MG-2607-Black, net 10.48mg/vial) — 4-week course, 1mg daily AM, Dec 2–Dec 29
+  const SS31_START=new Date(2026,11,2), SS31_END=new Date(2026,11,30);
+  function isSs31Day(dt){ return dt>=SS31_START && dt<SS31_END; }
+  function ss31Card(dt){
+    const n=Math.round((dt-SS31_START)/86400000);
+    const newVial=(n%10===0);
+    return {key:"ss31",name:"SS-31"+(newVial?" · new vial":""),accent:"am",units:"20u",
+      meta:"1mg ≈ 0.19mL · 2mL BacWater per vial (~5.2mg/mL) · day "+(n+1)+" of 28"+(newVial?" · mix a new vial today":""),tag:"daily"};
+  }
   const GHK_RESTART=new Date(2026,9,28);
   const GHK ={key:"ghk", name:"GHK-Cu / KPV",accent:"pm",units:"8u",meta:"GHK ~1.69mg + KPV ~670mcg = 0.08mL · nightly (new Crush vial)"};
 
@@ -296,7 +368,8 @@
     /* NAD+ finished */ // MOTS-C stopped — Nexaph vendor welts
     if(isBpcAmDay(dt)) am.push(bpcCard(dt,"am"));
     if(isTbDay(dt)) am.push(tbCard(dt));
-    if(dt>=TESA_RESTART) am.push(TESA); // on break Oct 2–21, restarted Oct 22 (Crush 16mg blend)
+    if(dt>=TESA_RESTART && dt<TESA_END) am.push(TESA); // on break Oct 2–21, restarted Oct 22 (Crush 16mg blend)
+    if(isSs31Day(dt)) am.push(ss31Card(dt));
     if(isTa1Day(dt)) am.push(ta1Card());
     if(isAraDay(dt)) am.push(araCard(dt));
     /* glutathione finished */
@@ -387,11 +460,100 @@
     [...day.am.map(i=>"am_"+i.key),...day.pm.map(i=>"pm_"+i.key)].forEach(k=>delete state[k]);
     saveState(viewIdx,state); renderList();
   }
+
+  // ---- Recon calculator ----
+  // Dosage cards (also feed the Recon calculator presets). f = doses per week. mg values are per injection (total blend where a blend).
+  const DOSE_CARDS=[
+    {n:"SS-31",st:"active",tag:"Dec 2–29",v:10.48,w:2,d:1.05,u:"mg",f:"7",pre:"SS-31 10mg",note:"4-week course, AM daily. 20u is ~1.05 mg (target 1 mg). Crush MTS-31, net 10.48 mg/vial, 3 vials. New vial every 10 days."},
+    {n:"BPC-157",st:"active",tag:"maintenance",v:10,w:2,d:500,u:"mcg",f:"3.5",pre:"BPC-157 10mg",note:"Every other day (daily AM if still healing the quad). Subq near the site, not into muscle."},
+    {n:"TB-500",st:"active",tag:"every 12 days",v:10,w:1,d:2.5,u:"mg",f:"0.583",pre:"TB-500 10mg",note:"Maintenance. 4 doses per vial, so the last doses fall past the stability window."},
+    {n:"GHK-Cu / KPV",st:"active",tag:"nightly PM",v:70,w:2.5,d:2.24,u:"mg",f:"7",pre:"GHK/KPV 70mg",note:"Per dose: GHK ~1.69 mg + KPV ~0.67 mg (COA 52.69 / 21.00 mg). Discard at 28-30 days."},
+    {n:"Retatrutide",st:"active",tag:"Wednesday PM",v:12,w:1.2,d:2.5,u:"mg",f:"1",alt:[{d:3,u:"mg"}],pre:"Reta 12mg",note:"10 mg/mL. 3 mg step is 30u, 4 doses per vial."},
+    {n:"Tesa / Ipa blend",st:"done",tag:"finished Nov 26",v:16,w:1,d:1.2,u:"mg",f:"7",pre:"Tesa/Ipa 16mg",note:"Total blend dose: ~0.975 mg Tesa + 225 mcg Ipa. Off since Nov 26 (HRV test)."},
+    {n:"ARA-290",st:"done",tag:"finished Oct 29",v:18.62,w:2,d:4,u:"mg",f:"7",note:"ION 16 mg vial, actual 18.62 mg. 28-day course at 4 mg."},
+    {n:"MOTS-C",st:"done",tag:"stopped",v:10,w:2,d:0.5,u:"mg",f:"7",pre:"MOTS-C 10mg",note:"Stopped after Nexaph welts. Planned again after SS-31 from a new source."},
+    {n:"Epithalon",st:"done",tag:"paused",v:10,w:2,d:500,u:"mcg",f:"7",note:"Paused after the HRV dip in August."},
+    {n:"Thymosin Alpha-1",st:"done",tag:"acute course",v:10,w:2,d:1,u:"mg",f:"7",note:"10-day acute course (Aug 31–Sep 9)."},
+    {n:"NAD+",st:"done",tag:"finished",v:1000,w:5,d:50,u:"mg",f:"3",note:"M/W/F, 200 mg/mL. Finished."},
+    {n:"Glutathione",st:"done",tag:"finished",v:1500,w:2,d:300,u:"mg",f:"1",note:"Weekly, 750 mg/mL. Finished."}
+  ];
+  const CALC_PRESETS=DOSE_CARDS.filter(c=>c.pre).map(c=>({n:c.pre,v:c.v,w:c.w,d:c.d,u:c.u,f:c.f}));
+  (function(){
+    const $=id=>document.getElementById(id);
+    const chips=$("calc-chips");
+    function load(p){ $("c-vial").value=p.v; $("c-water").value=p.w; $("c-dose").value=p.d;
+      $("c-unit").value=p.u; $("c-freq").value=p.f; calc(); }
+    CALC_PRESETS.forEach(p=>{
+      const b=document.createElement("button"); b.className="chip"; b.textContent=p.n;
+      b.onclick=()=>load(p); chips.appendChild(b);
+    });
+    window.loadDoseCard=function(i){ const c=DOSE_CARDS[i]; load({v:c.v,w:c.w,d:c.d,u:c.u,f:c.f}); showPage("calc"); };
+    // render dosage cards on the Protocol page
+    (function(){
+      const box=$("dose-cards"); if(!box) return;
+      const f2=(x,d)=>(Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString();
+      function spec(c,dose,unit){
+        const mg=unit==="mcg"?dose/1000:dose, conc=c.v/c.w, units=mg/conc*100, doses=c.v/mg;
+        return {units:units,conc:conc,doses:doses,days:doses/parseFloat(c.f)*7};
+      }
+      DOSE_CARDS.forEach((c,i)=>{
+        const r=spec(c,c.d,c.u);
+        let altTxt="";
+        (c.alt||[]).forEach(a=>{ const ra=spec(c,a.d,a.u); altTxt+=" · "+a.d+" "+a.u+" = "+f2(ra.units,1)+"u"; });
+        const el=document.createElement("div");
+        el.className="info-card"+(c.st==="done"?" hold":"");
+        el.innerHTML=
+          '<div class="dc"><div><div class="nm">'+c.n+' <span class="tag '+(c.st==="done"?"":"daily")+'" style="'+(c.st==="done"?"border:1px solid var(--muted);color:var(--muted)":"")+'">'+c.tag+'</span></div>'+
+          '<div class="recon">'+f2(c.v,2)+' mg vial + '+f2(c.w,2)+' mL BacWater = '+f2(r.conc,2)+' mg/mL</div></div>'+
+          '<div class="u">'+f2(r.units,1)+'u<small>'+c.d+' '+c.u+altTxt+'</small></div></div>'+
+          '<div class="det">'+f2(r.doses,1)+' doses per vial · lasts ~'+f2(r.days,0)+' days. '+c.note+'</div>'+
+          '<div class="dc-actions"><button class="dc-btn" onclick="loadDoseCard('+i+')">Open in calculator</button></div>';
+        box.appendChild(el);
+      });
+    })();
+    function fmt(x,d){ return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toString(); }
+    function calc(){
+      const vial=parseFloat($("c-vial").value), water=parseFloat($("c-water").value);
+      let dose=parseFloat($("c-dose").value); const unit=$("c-unit").value;
+      const perWeek=parseFloat($("c-freq").value);
+      const out=$("c-out"), solve=$("c-solve");
+      if(!(vial>0)||!(water>0)||!(dose>0)){ out.innerHTML='<div class="det">Enter vial, water and dose, or tap a preset.</div>';
+        solve.innerHTML=""; return; }
+      if(unit==="mcg") dose=dose/1000;               // to mg
+      const conc=vial/water;                          // mg/mL
+      const mL=dose/conc, units=mL*100;
+      const doses=vial/dose;
+      const days=doses/perWeek*7;
+      const usable=Math.min(doses, perWeek/7*28);
+      let w="";
+      if(units>100) w+="Dose is more than 1 mL (100u), so it needs a bigger syringe or two draws. ";
+      if(units<5) w+="Under 5 units is hard to draw accurately; add more water. ";
+      if(days>30) w+="At this schedule the vial lasts "+fmt(days,0)+" days, past the ~28-30 day stability window: about "+fmt(doses-usable,1)+" doses would be wasted. ";
+      out.innerHTML=
+        '<div class="big">'+fmt(units,1)+' units</div>'+
+        '<div class="line"><span>Concentration</span><span>'+fmt(conc,2)+' mg/mL</span></div>'+
+        '<div class="line"><span>Volume per dose</span><span>'+fmt(mL,3)+' mL</span></div>'+
+        '<div class="line"><span>Doses per vial</span><span>'+fmt(doses,1)+'</span></div>'+
+        '<div class="line"><span>Vial lasts</span><span>'+fmt(days,0)+' days</span></div>'+
+        (w?'<div class="warn">'+w+'</div>':'');
+      const tu=parseFloat($("c-units").value);
+      if(tu>0){ const need=vial*(tu/100)/dose;
+        solve.innerHTML='<div class="big">'+fmt(need,2)+' mL</div>'+
+          '<div class="line"><span>Add this much BacWater</span><span>for '+fmt(tu,1)+' units/dose</span></div>'+
+          '<div class="line"><span>Concentration</span><span>'+fmt(vial/need,2)+' mg/mL</span></div>';
+      } else solve.innerHTML="";
+    }
+    ["c-vial","c-water","c-dose","c-unit","c-freq","c-units"].forEach(id=>{
+      $(id).addEventListener("input",calc); $(id).addEventListener("change",calc);});
+    calc();
+  })();
   function showPage(p){
     document.getElementById("page-track").classList.toggle("active",p==="track");
     document.getElementById("page-info").classList.toggle("active",p==="info");
+    document.getElementById("page-calc").classList.toggle("active",p==="calc");
     document.getElementById("nav-track").classList.toggle("active",p==="track");
     document.getElementById("nav-info").classList.toggle("active",p==="info");
+    document.getElementById("nav-calc").classList.toggle("active",p==="calc");
     window.scrollTo(0,0);
   }
   state=load(viewIdx); renderWeek(); renderDays(); renderList();
