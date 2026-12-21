@@ -187,7 +187,7 @@
     <div class="info-card">
       <div class="nm">Thymosin Alpha-1 <span class="tag" style="border:1px solid var(--am);color:var(--am)">acute · 10 days</span></div>
       <div class="recon">2mL BacWater → 5mg/mL</div>
-      <div class="det">1mg = 0.2mL = <b>20 units</b> · daily, AM, Aug 31–Sep 9 2026. Started for sinus congestion/pressure/drainage. 10mg vial = 10 doses, no waste. Taper to 2x/week maintenance if continuing past acute window.</div>
+      <div class="det">1mg = 0.2mL = <b>20 units</b> · daily, AM, <b>Dec 21–30 2026</b> (started on a positive COVID test). Earlier course Aug 31–Sep 9 for sinus symptoms. 10mg vial = 10 doses, no waste. Taper to 2x/week maintenance if continuing past acute window.</div>
     </div>
     <div class="info-card">
       <div class="nm">ARA-290 (Cibinetide) <span class="tag" style="border:1px solid var(--am);color:var(--am)">course · 28 days</span></div>
@@ -345,8 +345,8 @@
     return {key:"ara",name:"ARA-290",accent:"am",units:"43u",meta:meta};
   }
 
-  // Thymosin Alpha-1 — acute immune-support course, 10 days, Aug 31–Sep 9 2026 (2mL BacWater on 10mg vial = 5mg/mL)
-  const TA1_START=new Date(2026,7,31), TA1_END=new Date(2026,8,9);
+  // Thymosin Alpha-1 — acute course for COVID (+ test Dec 21), 10 days, Dec 21–30 2026 (2mL BacWater on 10mg vial = 5mg/mL). Earlier course Aug 31–Sep 9.
+  const TA1_START=new Date(2026,11,21), TA1_END=new Date(2026,11,30);
   function isTa1Day(dt){ return dt>=TA1_START && dt<=TA1_END; }
   function ta1Card(){ return {key:"ta1",name:"Thymosin Alpha-1",accent:"am",units:"20u",
     meta:"1mg = 0.2mL · 5mg/mL · AM, acute course",tag:"exp"}; }
@@ -473,7 +473,7 @@
     {n:"ARA-290",st:"done",tag:"finished Oct 29",v:18.62,w:2,d:4,u:"mg",f:"7",note:"ION 16 mg vial, actual 18.62 mg. 28-day course at 4 mg."},
     {n:"MOTS-C",st:"done",tag:"stopped",v:10,w:2,d:0.5,u:"mg",f:"7",pre:"MOTS-C 10mg",note:"Stopped after Nexaph welts. Planned again after SS-31 from a new source."},
     {n:"Epithalon",st:"done",tag:"paused",v:10,w:2,d:500,u:"mcg",f:"7",note:"Paused after the HRV dip in August."},
-    {n:"Thymosin Alpha-1",st:"done",tag:"acute course",v:10,w:2,d:1,u:"mg",f:"7",note:"10-day acute course (Aug 31–Sep 9)."},
+    {n:"Thymosin Alpha-1",st:"active",tag:"Dec 21–30",v:10,w:2,d:1,u:"mg",f:"7",note:"10-day acute course started on a positive COVID test. 10 doses per vial, mix a fresh vial today."},
     {n:"NAD+",st:"done",tag:"finished",v:1000,w:5,d:50,u:"mg",f:"3",note:"M/W/F, 200 mg/mL. Finished."},
     {n:"Glutathione",st:"done",tag:"finished",v:1500,w:2,d:300,u:"mg",f:"1",note:"Weekly, 750 mg/mL. Finished."}
   ];
