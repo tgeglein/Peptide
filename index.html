@@ -192,7 +192,7 @@
     <div class="info-card">
       <div class="nm">ARA-290 (Cibinetide) <span class="tag" style="border:1px solid var(--am);color:var(--am)">course · 28 days</span></div>
       <div class="recon">Crush 10mg vial: 1mL BacWater → 10mg/mL</div>
-      <div class="det">Course #2, Dec 30 – Jan 26: 3.33mg = 0.33mL = <b>~33 units</b> daily, SubQ (abdomen/thigh, rotate). 3 doses per vial, mix a new vial every 3rd day (10 vials total, the last for day 28 only). Same dose as course #1 days 1–10. No fasting requirement.</div>
+      <div class="det">Course #2, Dec 29 – Jan 25: 3.33mg = 0.33mL = <b>~33 units</b> daily, SubQ (abdomen/thigh, rotate). 3 doses per vial, mix a new vial every 3rd day (10 vials total, the last for day 28 only). Same dose as course #1 days 1–10. No fasting requirement.</div>
     </div>
     <div class="info-card">
       <div class="nm">GHK-Cu / KPV blend (50mg / 10mg) <span class="tag" style="border:1px solid var(--pm);color:var(--pm)">active</span></div>
@@ -325,9 +325,9 @@
   function epiCard(){ return {key:"epi",name:"Epithalon",accent:"reta",units:"10u",
     meta:"500mcg = 0.1mL · 5mg/mL · night 20-cycle",tag:"exp"}; }
 
-  // ARA-290 — 28-day nerve-repair course #2 (back/sciatica), Dec 30 2026 – Jan 26 2027.
+  // ARA-290 — 28-day nerve-repair course #2 (back/sciatica), Dec 29 2026 – Jan 25 2027.
   // Crush 10mg vials, 1mL BacWater -> 10mg/mL, 3.33mg = ~33u, 3 doses/vial (same dose as course #1 days 1-10).
-  const ARA_START=new Date(2026,11,30), ARA_END=new Date(2027,0,26);
+  const ARA_START=new Date(2026,11,29), ARA_END=new Date(2027,0,25);
   function isAraDay(dt){ return dt>=ARA_START && dt<=ARA_END; }
   function araCard(dt){
     const dayNum=Math.round((dt-ARA_START)/86400000)+1;
@@ -462,7 +462,7 @@
     {n:"GHK-Cu / KPV",st:"active",tag:"nightly PM",v:70,w:2.5,d:2.24,u:"mg",f:"7",pre:"GHK/KPV 70mg",note:"Per dose: GHK ~1.69 mg + KPV ~0.67 mg (COA 52.69 / 21.00 mg). Discard at 28-30 days."},
     {n:"Retatrutide",st:"active",tag:"Wednesday PM",v:12,w:1.2,d:2.5,u:"mg",f:"1",alt:[{d:3,u:"mg"}],pre:"Reta 12mg",note:"10 mg/mL. 3 mg step is 30u, 4 doses per vial."},
     {n:"Tesa / Ipa blend",st:"done",tag:"finished Nov 26",v:16,w:1,d:1.2,u:"mg",f:"7",pre:"Tesa/Ipa 16mg",note:"Total blend dose: ~0.975 mg Tesa + 225 mcg Ipa. Off since Nov 26 (HRV test)."},
-    {n:"ARA-290",st:"active",tag:"Dec 30–Jan 26",v:10,w:1,d:3.33,u:"mg",f:"7",note:"Course #2, Crush 10 mg vials: 1 mL BacWater = 10 mg/mL, 3.33 mg = ~33u, 3 doses per vial, 28 days."},
+    {n:"ARA-290",st:"active",tag:"Dec 29–Jan 25",v:10,w:1,d:3.33,u:"mg",f:"7",note:"Course #2, Crush 10 mg vials: 1 mL BacWater = 10 mg/mL, 3.33 mg = ~33u, 3 doses per vial, 28 days."},
     {n:"MOTS-C",st:"done",tag:"stopped",v:10,w:2,d:0.5,u:"mg",f:"7",pre:"MOTS-C 10mg",note:"Stopped after Nexaph welts. Planned again after SS-31 from a new source."},
     {n:"Epithalon",st:"done",tag:"paused",v:10,w:2,d:500,u:"mcg",f:"7",note:"Paused after the HRV dip in August."},
     {n:"Thymosin Alpha-1",st:"active",tag:"Dec 21–30",v:10,w:2,d:1,u:"mg",f:"7",note:"10-day acute course started on a positive COVID test. 10 doses per vial, mix a fresh vial today."},
