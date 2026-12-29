@@ -191,8 +191,8 @@
     </div>
     <div class="info-card">
       <div class="nm">ARA-290 (Cibinetide) <span class="tag" style="border:1px solid var(--am);color:var(--am)">course · 28 days</span></div>
-      <div class="recon">ION 16mg vial (actual 18.62mg): 2mL BacWater → 9.31mg/mL</div>
-      <div class="det">From Oct 12: 4mg = 0.43mL = <b>43 units</b> · daily, SubQ (abdomen/thigh, rotate), through Oct 29. ~4 doses/vial (18.62mg ÷ 4mg = 4.65). Days 1–10 (Oct 2–11) were Crush 10mg vials at 3.33mg/33u. Nerve repair/neuropathic pain trial dose is 4mg; no fasting requirement.</div>
+      <div class="recon">Crush 10mg vial: 1mL BacWater → 10mg/mL</div>
+      <div class="det">Course #2, Dec 30 – Jan 26: 3.33mg = 0.33mL = <b>~33 units</b> daily, SubQ (abdomen/thigh, rotate). 3 doses per vial, mix a new vial every 3rd day (10 vials total, the last for day 28 only). Same dose as course #1 days 1–10. No fasting requirement.</div>
     </div>
     <div class="info-card">
       <div class="nm">GHK-Cu / KPV blend (50mg / 10mg) <span class="tag" style="border:1px solid var(--pm);color:var(--pm)">active</span></div>
@@ -325,24 +325,16 @@
   function epiCard(){ return {key:"epi",name:"Epithalon",accent:"reta",units:"10u",
     meta:"500mcg = 0.1mL · 5mg/mL · night 20-cycle",tag:"exp"}; }
 
-  // ARA-290 — 28-day nerve-repair course, Oct 2–29 2026.
-  // Days 1–10 (Oct 2–11): Crush 10mg vials, 1mL BacWater, 3.33mg/~33u.
-  // Day 11+ (Oct 12–29): ION 16mg vials (actual 18.62mg), 2mL BacWater -> 9.31mg/mL, 4mg/43u, ~4 doses/vial.
-  const ARA_START=new Date(2026,9,2), ARA_END=new Date(2026,9,29), ARA_SWITCH=new Date(2026,9,12);
+  // ARA-290 — 28-day nerve-repair course #2 (back/sciatica), Dec 30 2026 – Jan 26 2027.
+  // Crush 10mg vials, 1mL BacWater -> 10mg/mL, 3.33mg = ~33u, 3 doses/vial (same dose as course #1 days 1-10).
+  const ARA_START=new Date(2026,11,30), ARA_END=new Date(2027,0,26);
   function isAraDay(dt){ return dt>=ARA_START && dt<=ARA_END; }
   function araCard(dt){
     const dayNum=Math.round((dt-ARA_START)/86400000)+1;
-    if(dt<ARA_SWITCH){
-      const doseInVial=((dayNum-1)%3)+1, vialNum=Math.floor((dayNum-1)/3)+1;
-      let meta=`3.33mg = ~33u · day ${dayNum}/28`;
-      if(doseInVial===1) meta+=` · new vial #${vialNum}`;
-      return {key:"ara",name:"ARA-290",accent:"am",units:"~33u",meta:meta};
-    }
-    const n=Math.round((dt-ARA_SWITCH)/86400000);   // 0-based dose count on ION vials
-    const doseInVial=(n%4)+1, vialNum=Math.floor(n/4)+1;
-    let meta=`4mg = 0.43mL · 9.31mg/mL · day ${dayNum}/28`;
-    if(doseInVial===1) meta+=` · new ION vial #${vialNum}`;
-    return {key:"ara",name:"ARA-290",accent:"am",units:"43u",meta:meta};
+    const doseInVial=((dayNum-1)%3)+1, vialNum=Math.floor((dayNum-1)/3)+1;
+    let meta=`3.33mg = 0.33mL · 10mg/mL · day ${dayNum}/28`;
+    if(doseInVial===1) meta+=` · mix new vial #${vialNum} (1mL BacWater)`;
+    return {key:"ara",name:"ARA-290",accent:"am",units:"~33u",meta:meta};
   }
 
   // Thymosin Alpha-1 — acute course for COVID (+ test Dec 21), 10 days, Dec 21–30 2026 (2mL BacWater on 10mg vial = 5mg/mL). Earlier course Aug 31–Sep 9.
@@ -470,7 +462,7 @@
     {n:"GHK-Cu / KPV",st:"active",tag:"nightly PM",v:70,w:2.5,d:2.24,u:"mg",f:"7",pre:"GHK/KPV 70mg",note:"Per dose: GHK ~1.69 mg + KPV ~0.67 mg (COA 52.69 / 21.00 mg). Discard at 28-30 days."},
     {n:"Retatrutide",st:"active",tag:"Wednesday PM",v:12,w:1.2,d:2.5,u:"mg",f:"1",alt:[{d:3,u:"mg"}],pre:"Reta 12mg",note:"10 mg/mL. 3 mg step is 30u, 4 doses per vial."},
     {n:"Tesa / Ipa blend",st:"done",tag:"finished Nov 26",v:16,w:1,d:1.2,u:"mg",f:"7",pre:"Tesa/Ipa 16mg",note:"Total blend dose: ~0.975 mg Tesa + 225 mcg Ipa. Off since Nov 26 (HRV test)."},
-    {n:"ARA-290",st:"done",tag:"finished Oct 29",v:18.62,w:2,d:4,u:"mg",f:"7",note:"ION 16 mg vial, actual 18.62 mg. 28-day course at 4 mg."},
+    {n:"ARA-290",st:"active",tag:"Dec 30–Jan 26",v:10,w:1,d:3.33,u:"mg",f:"7",note:"Course #2, Crush 10 mg vials: 1 mL BacWater = 10 mg/mL, 3.33 mg = ~33u, 3 doses per vial, 28 days."},
     {n:"MOTS-C",st:"done",tag:"stopped",v:10,w:2,d:0.5,u:"mg",f:"7",pre:"MOTS-C 10mg",note:"Stopped after Nexaph welts. Planned again after SS-31 from a new source."},
     {n:"Epithalon",st:"done",tag:"paused",v:10,w:2,d:500,u:"mcg",f:"7",note:"Paused after the HRV dip in August."},
     {n:"Thymosin Alpha-1",st:"active",tag:"Dec 21–30",v:10,w:2,d:1,u:"mg",f:"7",note:"10-day acute course started on a positive COVID test. 10 doses per vial, mix a fresh vial today."},
